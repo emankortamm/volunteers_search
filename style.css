@@ -1,0 +1,691 @@
+/*
+ * =====================================================
+ * غرفة استعلامات متطوعي أسر صناع الحياة
+ * ملف الأنماط (CSS) - Navy Blue Theme + Dark/Light Mode
+ * =====================================================
+ */
+
+/* ===== المتغيرات الأساسية (الوضع النهاري - Light Mode) ===== */
+:root {
+    /* ألوان الكحلي الرئيسية */
+    --primary-color: #1B3A5C;
+    --primary-hover: #142d4a;
+    --primary-light: #e8eef5;
+    --primary-border: #b8cce0;
+    --primary-accent: #2a5a8c;
+
+    /* نصوص الوضع النهاري */
+    --text-dark: #1a2332;
+    --text-medium: #4a5568;
+    --text-light: #8a95a5;
+    --text-on-primary: #ffffff;
+
+    /* خلفيات الوضع النهاري */
+    --bg-page: #f0f2f5;
+    --bg-card: #ffffff;
+    --bg-card-more: #f7f8fa;
+    --border-color: #dde2e8;
+
+    /* ألوان الحالة */
+    --success-color: #16a34a;
+    --error-color: #dc2626;
+    --error-bg: #fef2f2;
+    --error-border: #fecaca;
+
+    /* الظلال */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+    /* الزوايا */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* التحريك */
+    --transition: all 0.3s ease;
+
+    /* خلفية الهيدر */
+    --header-gradient: linear-gradient(135deg, #1B3A5C 0%, #0f2540 100%);
+    --header-text: #ffffff;
+    --header-subtext: rgba(255, 255, 255, 0.85);
+    --header-divider: rgba(255, 255, 255, 0.35);
+    --header-tagline: rgba(160, 175, 195, 0.8);
+}
+
+/* ===== المتغيرات - الوضع الليلي (Dark Mode) ===== */
+body.dark-mode {
+    --primary-color: #5b8fc7;
+    --primary-hover: #7aaee0;
+    --primary-light: #1e2d3d;
+    --primary-border: #2a3f55;
+    --primary-acant: #7aaee0;
+
+    --text-dark: #e2e8f0;
+    --text-medium: #a0aec0;
+    --text-light: #636e80;
+    --text-on-primary: #1a2332;
+
+    --bg-page: #0d1b2a;
+    --bg-card: #152238;
+    --bg-card-more: #111e30;
+    --border-color: #1e3048;
+
+    --error-bg: #2a1520;
+    --error-border: #4a2030;
+    --error-color: #f87171;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 30px rgba(0, 0, 0, 0.5);
+
+    --header-gradient: linear-gradient(135deg, #0d1b2a 0%, #162d4a 100%);
+    --header-text: #e2e8f0;
+    --header-subtext: #a0aec0;
+    --header-divider: rgba(91, 143, 199, 0.4);
+    --header-tagline: rgba(160, 174, 192, 0.6);
+}
+
+/* ===== إعادة تعيين الأنماط الأساسية ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== تنسيق الصفحة الأساسية ===== */
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    direction: rtl;
+    text-align: right;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== زرار تبديل الوضع (Dark/Light Toggle) ===== */
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    background: var(--bg-card);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+    position: absolute;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-style: normal;
+}
+
+.theme-toggle .icon-sun {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle .icon-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+
+/* عندما يكون الوضع الليلي: إظهار القمر وإخفاء الشمس */
+body.dark-mode .theme-toggle .icon-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+body.dark-mode .theme-toggle .icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* ===== الهيدر الجديد ===== */
+.header {
+    background: var(--header-gradient);
+    color: var(--header-text);
+    padding: 2.5rem 1rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 60%);
+    animation: headerPulse 8s ease-in-out infinite;
+}
+
+@keyframes headerPulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+/* أيقونة البحث فوق الاسم */
+.header-search-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+    opacity: 0.85;
+}
+
+/* اسم الجمعية الرئيسي */
+.header-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--header-text);
+    letter-spacing: 0.5px;
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* النص الفرعي */
+.header-subtitle {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--header-subtext);
+    margin-top: 0.15rem;
+    letter-spacing: 0.3px;
+}
+
+/* الخط الفاصل */
+.header-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--header-divider);
+    border: none;
+    border-radius: 2px;
+    margin: 0.75rem auto 0;
+    transition: background 0.3s ease;
+}
+
+/* النص الوصفي الثانوي أسفل الخط الفاصل */
+.header-tagline {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--header-tagline);
+    margin-top: 0.5rem;
+    letter-spacing: 0.3px;
+}
+
+/* ===== الحاوية الرئيسية ===== */
+.main-container {
+    flex: 1;
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+/* ===== صندوق البحث ===== */
+.search-box {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.search-input-wrapper {
+    flex: 1;
+    position: relative;
+}
+
+.search-input-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#nationalIdInput {
+    width: 100%;
+    padding: 0.9rem 3rem 0.9rem 1rem;
+    font-size: 1rem;
+    font-family: 'Cairo', sans-serif;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    color: var(--text-dark);
+    transition: var(--transition);
+    outline: none;
+}
+
+#nationalIdInput:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+#nationalIdInput::placeholder {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* ===== زرار البحث ===== */
+.search-btn {
+    padding: 0.9rem 1.75rem;
+    font-size: 1rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    color: var(--text-on-primary);
+    background: var(--primary-color);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 100px;
+    white-space: nowrap;
+}
+
+.search-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.search-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.search-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* ===== Spinner ===== */
+.spinner-svg {
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+.spinner-track {
+    opacity: 0.25;
+}
+
+.spinner-head {
+    opacity: 1;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===== نص حالة التحميل ===== */
+.loading-text {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+/* ===== صندوق الخطأ ===== */
+.error-box {
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    animation: slideDown 0.3s ease;
+}
+
+.error-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* ===== كارد النتيجة ===== */
+.result-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: slideUp 0.4s ease;
+    border: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-section {
+    padding: 1.25rem;
+}
+
+.main-section {
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* ===== صف المعلومات ===== */
+.info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+    animation: fadeIn 0.3s ease;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    border-radius: 8px;
+    margin-top: 2px;
+    transition: background-color 0.3s ease;
+}
+
+.info-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-bottom: 0.15rem;
+}
+
+.info-value {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    font-weight: 600;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* ===== زرار عرض المزيد ===== */
+.show-more-btn {
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 0.9rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.show-more-btn:hover {
+    background: var(--primary-light);
+}
+
+.show-more-arrow {
+    transition: transform 0.3s ease;
+    font-size: 0.7rem;
+}
+
+.show-more-btn.active .show-more-arrow {
+    transform: rotate(180deg);
+}
+
+/* ===== القسم الإضافي ===== */
+.more-section {
+    animation: slideDown 0.3s ease;
+    background: var(--bg-card-more);
+    border-top: 1px solid var(--border-color);
+    transition: background-color 0.3s ease;
+}
+
+/* ===== الفوتر ===== */
+.footer {
+    text-align: center;
+    padding: 1.25rem;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-card);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ===== الأنيميشنات ===== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 1000px;
+    }
+}
+
+/* ===== أنيميشن الاهتزاز للخطأ ===== */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+    20%, 40%, 60%, 80% { transform: translateX(4px); }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* ===== التأثير عند عدم وجود بيانات ===== */
+.not-found-card {
+    text-align: center;
+    padding: 2rem;
+}
+
+.not-found-icon {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    opacity: 0.6;
+}
+
+.not-found-text {
+    font-size: 1.1rem;
+    color: var(--text-medium);
+    font-weight: 600;
+}
+
+/* ===== التجاوب مع الشاشات المختلفة ===== */
+
+/* الشاشات الصغيرة (موبايل) */
+@media (max-width: 480px) {
+    .header {
+        padding: 2rem 1rem 1.5rem;
+    }
+
+    .header-title {
+        font-size: 1.5rem;
+    }
+
+    .header-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .header-search-icon {
+        font-size: 1.3rem;
+    }
+
+    .header-divider {
+        width: 45px;
+    }
+
+    .theme-toggle {
+        width: 42px;
+        height: 42px;
+        font-size: 1.15rem;
+        top: 0.75rem;
+        left: 0.75rem;
+    }
+
+    .main-container {
+        padding: 1rem 0.75rem;
+    }
+
+    .search-box {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .search-btn {
+        width: 100%;
+        padding: 0.85rem;
+    }
+
+    #nationalIdInput {
+        padding: 0.85rem 2.75rem 0.85rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .info-row {
+        gap: 0.5rem;
+    }
+
+    .info-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 0.95rem;
+    }
+
+    .card-section {
+        padding: 1rem;
+    }
+}
+
+/* الشاشات المتوسطة (تابلت) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .main-container {
+        padding: 1.25rem 1rem;
+    }
+}
+
+/* الشاشات الكبيرة */
+@media (min-width: 1024px) {
+    .header {
+        padding: 3rem 1rem 2.5rem;
+    }
+
+    .header-title {
+        font-size: 2.25rem;
+    }
+
+    .header-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .main-container {
+        padding: 2rem 1rem;
+    }
+}
+
+/* ===== تحسينات للطباعة ===== */
+@media print {
+    .search-box,
+    .show-more-btn,
+    .footer,
+    .header,
+    .theme-toggle {
+        display: none !important;
+    }
+
+    .result-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}

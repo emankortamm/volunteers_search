@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- الميتا تاجات الأساسية -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="غرفة استعلامات متطوعي أسر صناع الحياة - البحث عن بيانات المتطوعين">
+
+    <!-- عنوان الصفحة -->
+    <title>غرفة استعلامات متطوعي أسر صناع الحياة</title>
+
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- ربط ملف الـ CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== زرار تبديل الوضع الليلي/النهاري ===== -->
+    <button id="themeToggle" class="theme-toggle" aria-label="تبديل الوضع الليلي">
+        <i class="icon-sun">☀️</i>
+        <i class="icon-moon">🌙</i>
+    </button>
+
+    <!-- ===== الهيدر الجديد ===== -->
+    <header class="header">
+        <div class="header-content">
+            <!-- أيقونة البحث فوق الاسم -->
+            <span class="header-search-icon">🔍</span>
+            <!-- اسم الجمعية الرئيسي -->
+            <h1 class="header-title">أسر صناع الحياة</h1>
+            <!-- النص الفرعي -->
+            <p class="header-subtitle">بالجامعات المصرية</p>
+            <!-- خط فاصل ديكوري -->
+            <hr class="header-divider">
+            <!-- نص وصفي ثانوي -->
+            <p class="header-tagline">غرفة استعلامات المتطوعين</p>
+        </div>
+    </header>
+
+    <!-- ===== الحاوية الرئيسية ===== -->
+    <main class="main-container">
+
+        <!-- صندوق البحث -->
+        <div class="search-box">
+            <div class="search-input-wrapper">
+                <!-- أيقونة البحث داخل حقل الإدخال -->
+                <span class="search-input-icon">🔍</span>
+                <!-- حقل إدخال رقم الهوية -->
+                <input
+                    type="text"
+                    id="nationalIdInput"
+                    inputmode="numeric"
+                    maxlength="40"
+                    placeholder="اكتب الرقم القومي"
+                    autocomplete="off"
+                    dir="rtl"
+                >
+            </div>
+            <!-- زرار البحث -->
+            <button id="searchBtn" class="search-btn">
+                <span class="btn-text">بحث</span>
+                <!-- Spinner يظهر أثناء التحميل -->
+                <span class="btn-spinner" style="display: none;">
+                    <svg class="spinner-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle class="spinner-track" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                        <path class="spinner-head" d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                    </svg>
+                </span>
+            </button>
+        </div>
+
+        <!-- نص حالة التحميل -->
+        <div id="loadingText" class="loading-text" style="display: none;">
+            جاري البحث...
+        </div>
+
+        <!-- صندوق رسائل الخطأ -->
+        <div id="errorBox" class="error-box" style="display: none;">
+            <span class="error-icon">⚠️</span>
+            <span id="errorMessage" class="error-message"></span>
+        </div>
+
+        <!-- كارد النتيجة -->
+        <div id="resultCard" class="result-card" style="display: none;">
+
+            <!-- القسم الأساسي - المعلومات الرئيسية -->
+            <div class="card-section main-section">
+
+                <!-- الاسم -->
+                <div class="info-row" id="row-name" style="display: none;">
+                    <span class="info-icon">👤</span>
+                    <div class="info-content">
+                        <span class="info-label">الاسم</span>
+                        <span id="value-name" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- الموبايل -->
+                <div class="info-row" id="row-phone" style="display: none;">
+                    <span class="info-icon">📱</span>
+                    <div class="info-content">
+                        <span class="info-label">الموبايل</span>
+                        <span id="value-phone" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- العنوان (المحافظة - المركز) -->
+                <div class="info-row" id="row-address" style="display: none;">
+                    <span class="info-icon">📍</span>
+                    <div class="info-content">
+                        <span class="info-label">العنوان</span>
+                        <span id="value-address" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- السن -->
+                <div class="info-row" id="row-age" style="display: none;">
+                    <span class="info-icon">🎂</span>
+                    <div class="info-content">
+                        <span class="info-label">السن</span>
+                        <span id="value-age" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- النوع -->
+                <div class="info-row" id="row-gender" style="display: none;">
+                    <span class="info-icon">👤</span>
+                    <div class="info-content">
+                        <span class="info-label">النوع</span>
+                        <span id="value-gender" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- الحالة الدراسية -->
+                <div class="info-row" id="row-studyStatus" style="display: none;">
+                    <span class="info-icon">🎓</span>
+                    <div class="info-content">
+                        <span class="info-label">الحالة الدراسية</span>
+                        <span id="value-studyStatus" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- الكلية والتخصص -->
+                <div class="info-row" id="row-college" style="display: none;">
+                    <span class="info-icon">🏫</span>
+                    <div class="info-content">
+                        <span class="info-label">الكلية والتخصص</span>
+                        <span id="value-college" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- الفرقة -->
+                <div class="info-row" id="row-year" style="display: none;">
+                    <span class="info-icon">🎓</span>
+                    <div class="info-content">
+                        <span class="info-label">الفرقة</span>
+                        <span id="value-year" class="info-value"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- زرار عرض المزيد -->
+            <button id="showMoreBtn" class="show-more-btn">
+                <span class="show-more-text">عرض المزيد</span>
+                <span class="show-more-arrow">▼</span>
+            </button>
+
+            <!-- القسم الإضافي - يظهر عند الضغط على عرض المزيد -->
+            <div id="moreSection" class="card-section more-section" style="display: none;">
+
+                <!-- البريد الإلكتروني -->
+                <div class="info-row" id="row-email" style="display: none;">
+                    <span class="info-icon">📧</span>
+                    <div class="info-content">
+                        <span class="info-label">البريد الإلكتروني</span>
+                        <span id="value-email" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- هل يعمل -->
+                <div class="info-row" id="row-isWorking" style="display: none;">
+                    <span class="info-icon">💼</span>
+                    <div class="info-content">
+                        <span class="info-label">هل يعمل؟</span>
+                        <span id="value-isWorking" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- الوظيفة -->
+                <div class="info-row" id="row-job" style="display: none;">
+                    <span class="info-icon">💼</span>
+                    <div class="info-content">
+                        <span class="info-label">الوظيفة</span>
+                        <span id="value-job" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- الأيام المتاحة -->
+                <div class="info-row" id="row-availableDays" style="display: none;">
+                    <span class="info-icon">⏱️</span>
+                    <div class="info-content">
+                        <span class="info-label">الأيام المتاحة للمشاركة</span>
+                        <span id="value-availableDays" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- الساعات المتاحة -->
+                <div class="info-row" id="row-availableHours" style="display: none;">
+                    <span class="info-icon">⌛</span>
+                    <div class="info-content">
+                        <span class="info-label">الساعات المتاحة للمشاركة</span>
+                        <span id="value-availableHours" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- المهارات -->
+                <div class="info-row" id="row-skills" style="display: none;">
+                    <span class="info-icon">🧠</span>
+                    <div class="info-content">
+                        <span class="info-label">المهارات والخبرات</span>
+                        <span id="value-skills" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- الدور الحالي -->
+                <div class="info-row" id="row-currentRole" style="display: none;">
+                    <span class="info-icon">🤝</span>
+                    <div class="info-content">
+                        <span class="info-label">الدور الحالي في صناع الحياة</span>
+                        <span id="value-currentRole" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- اللجنة/الملف -->
+                <div class="info-row" id="row-committee" style="display: none;">
+                    <span class="info-icon">🏢</span>
+                    <div class="info-content">
+                        <span class="info-label">اللجنة / الملف</span>
+                        <span id="value-committee" class="info-value"></span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ===== الفوتر ===== -->
+    <footer class="footer">
+        <p>غرفة استعلامات متطوعي أسر صناع الحياة &copy; 2026</p>
+    </footer>
+
+    <!-- ربط ملف الـ JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
