@@ -32,11 +32,11 @@
     --error-bg: #fef2f2;
     --error-border: #fecaca;
 
-    /* الظلال */
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    /* ظلال أخف للأداء */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.07);
+    --shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.08);
 
     /* الزوايا */
     --radius-sm: 8px;
@@ -76,10 +76,10 @@ body.dark-mode {
     --error-border: #4a2030;
     --error-color: #f87171;
 
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.35);
-    --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.4);
-    --shadow-xl: 0 20px 30px rgba(0, 0, 0, 0.5);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 8px 20px rgba(0, 0, 0, 0.35);
 
     --header-gradient: linear-gradient(135deg, #0d1b2a 0%, #162d4a 100%);
     --header-text: #e2e8f0;
@@ -212,11 +212,17 @@ body.dark-mode .theme-toggle .icon-moon {
     gap: 0;
 }
 
-/* أيقونة البحث فوق الاسم */
+/* أيقونة البحث فوق الاسم - أنيميشن float */
 .header-search-icon {
     font-size: 1.6rem;
     margin-bottom: 0.6rem;
     opacity: 0.85;
+    animation: iconFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
 }
 
 /* اسم الجمعية الرئيسي */
@@ -332,6 +338,7 @@ body.dark-mode .theme-toggle .icon-moon {
     gap: 0.5rem;
     min-width: 100px;
     white-space: nowrap;
+    will-change: transform;
 }
 
 .search-btn:hover:not(:disabled) {
@@ -369,14 +376,56 @@ body.dark-mode .theme-toggle .icon-moon {
     to { transform: rotate(360deg); }
 }
 
-/* ===== نص حالة التحميل ===== */
-.loading-text {
-    text-align: center;
-    color: var(--primary-color);
-    font-size: 1rem;
-    font-weight: 500;
-    padding: 1rem;
+/* ===== حالة التحميل (Spinner + نص) ===== */
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.5rem 1rem;
     animation: fadeIn 0.3s ease;
+}
+
+/* الأيقونة الدائرية المتحركة */
+.loading-spinner {
+    width: 44px;
+    height: 44px;
+    border: 3.5px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+/* النص + النقاط المتحركة */
+.loading-label {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: 0.3px;
+}
+
+/* النقاط الأربعة المتحركة */
+.loading-label .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    margin: 0 3px;
+    animation: dotPulse 1.2s ease-in-out infinite;
+    opacity: 0;
+}
+
+.loading-label .dot:nth-child(1) { animation-delay: 0s; }
+.loading-label .dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-label .dot:nth-child(3) { animation-delay: 0.4s; }
+.loading-label .dot:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes dotPulse {
+    0%, 20% { opacity: 0; }
+    50% { opacity: 1; }
+    80%, 100% { opacity: 0; }
 }
 
 /* ===== صندوق الخطأ ===== */
@@ -407,11 +456,12 @@ body.dark-mode .theme-toggle .icon-moon {
 .result-card {
     background: var(--bg-card);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
     overflow: hidden;
-    animation: slideUp 0.4s ease;
+    animation: slideUp 0.4s ease forwards;
     border: 1px solid var(--border-color);
-    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    will-change: transform, opacity;
 }
 
 .card-section {
@@ -538,6 +588,11 @@ body.dark-mode .theme-toggle .icon-moon {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* إزالة will-change بعد انتهاء الأنيميشن */
+.result-card.animated {
+    will-change: auto;
 }
 
 @keyframes slideDown {

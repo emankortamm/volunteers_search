@@ -27,11 +27,14 @@ const themeToggle = document.getElementById('themeToggle');           // زرا�
 // حالة لتتبع ما إذا كان هناك طلب شغال حالياً
 let isSearching = false;
 
+// آخر رقم تم البحث عنه (لمنع الطلبات المكررة)
+let lastSearchedId = '';
+
 // قائمة الحقول الأساسية التي تظهر في القسم الرئيسي
-const mainFields = ['name', 'phone', 'age', 'gender', 'studyStatus', 'college', 'year'];
+const mainFields = ['name', 'phone', 'whatsapp', 'age', 'gender', 'nationality', 'studyStatus', 'college', 'year'];
 
 // قائمة الحقول الإضافية التي تظهر في القسم المخفي
-const moreFields = ['email', 'isWorking', 'job', 'availableDays', 'availableHours', 'skills', 'currentRole', 'committee'];
+const moreFields = ['email', 'isWorking', 'job', 'availableDays', 'availableHours', 'skills', 'volunteerJoinDate', 'currentRole', 'committee'];
 
 // =====================================================
 // ===== إدارة الوضع الليلي/النهاري (Dark/Light Mode) =====
@@ -111,14 +114,14 @@ function hideError() {
 }
 
 /**
- * إظهار حالة التحميل
+ * إظهار حالة التحميل مع نص "Loading..."
  */
 function showLoading() {
     isSearching = true;
     searchBtn.disabled = true;
     searchBtn.querySelector('.btn-text').style.display = 'none';
     searchBtn.querySelector('.btn-spinner').style.display = 'inline-flex';
-    loadingText.style.display = 'block';
+    loadingText.style.display = 'flex';
     resultCard.style.display = 'none';
     hideError();
 }
@@ -132,6 +135,25 @@ function hideLoading() {
     searchBtn.querySelector('.btn-text').style.display = 'inline';
     searchBtn.querySelector('.btn-spinner').style.display = 'none';
     loadingText.style.display = 'none';
+}
+
+/**
+ * تنسيق التاريخ بصيغة DD/MM/YYYY
+ * يتعامل مع كائن Date أو نص تاريخ من Google Sheets
+ * @param {string} dateStr - قيمة التاريخ الخام
+ * @returns {string} - التاريخ بتنسيق DD/MM/YYYY
+ */
+function formatDate(dateStr) {
+    try {
+        var d = new Date(dateStr);
+        if (isNaN(d.getTime())) return dateStr;
+        var day = String(d.getDate()).padStart(2, '0');
+        var month = String(d.getMonth() + 1).padStart(2, '0');
+        var year = d.getFullYear();
+        return day + '/' + month + '/' + year;
+    } catch (e) {
+        return dateStr;
+    }
 }
 
 /**
@@ -190,7 +212,11 @@ function showResult(data) {
         if (row && valueEl) {
             var value = data[field];
             if (value && value.trim() !== '') {
-                valueEl.textContent = value;
+                if (field === 'volunteerJoinDate') {
+                    valueEl.textContent = formatDate(value);
+                } else {
+                    valueEl.textContent = value;
+                }
                 row.style.display = 'flex';
             } else {
                 row.style.display = 'none';
@@ -199,15 +225,19 @@ function showResult(data) {
     });
 
     resultCard.style.display = 'block';
+    resultCard.classList.remove('animated');
     resultCard.style.animation = 'none';
     resultCard.offsetHeight;
-    resultCard.style.animation = 'slideUp 0.4s ease';
+    resultCard.style.animation = 'slideUp 0.4s ease forwards';
+    // إزالة will-change بعد انتهاء الأنيميشن
+    setTimeout(function() { resultCard.classList.add('animated'); }, 400);
 }
 
 /**
  * الدالة الرئيسية للبحث
  */
 async function performSearch() {
+    // منع الطلبات المكررة المتزامنة
     if (isSearching) return;
 
     var nationalId = nationalIdInput.value.trim();
@@ -220,7 +250,11 @@ async function performSearch() {
         return;
     }
 
+    // منع تكرار fetch لنفس الرقم
+    if (nationalId === lastSearchedId) return;
+
     showLoading();
+    lastSearchedId = nationalId;
 
     try {
         var response = await fetch(API_URL + '?nationalId=' + encodeURIComponent(nationalId));
@@ -242,6 +276,7 @@ async function performSearch() {
 
     } catch (error) {
         hideLoading();
+        lastSearchedId = '';
         console.error('Search error:', error);
         showError('حدث خطأ في الاتصال، حاول مرة أخرى');
     }

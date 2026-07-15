@@ -7,7 +7,7 @@
     <meta name="description" content="غرفة استعلامات متطوعي أسر صناع الحياة - البحث عن بيانات المتطوعين">
 
     <!-- عنوان الصفحة -->
-    <title>غرفة استعلامات متطوعي أسر صناع الحياة</title>
+    <title>غرفة استعلامات عن متطوعي أسر صناع الحياة بالجامعات المصرية</title>
 
     <!-- خط Cairo من Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
             <!-- خط فاصل ديكوري -->
             <hr class="header-divider">
             <!-- نص وصفي ثانوي -->
-            <p class="header-tagline">غرفة استعلامات المتطوعين</p>
+            <p class="header-tagline">غرفة استعلامات عن المتطوعين</p>
         </div>
     </header>
 
@@ -73,9 +73,12 @@
             </button>
         </div>
 
-        <!-- نص حالة التحميل -->
-        <div id="loadingText" class="loading-text" style="display: none;">
-            جاري البحث...
+        <!-- حالة التحميل -->
+        <div id="loadingText" class="loading-state" style="display: none;">
+            <div class="loading-spinner"></div>
+            <div class="loading-label">
+                جاري البحث<span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
         </div>
 
         <!-- صندوق رسائل الخطأ -->
@@ -108,6 +111,15 @@
                     </div>
                 </div>
 
+                <!-- الواتساب -->
+                <div class="info-row" id="row-whatsapp" style="display: none;">
+                    <span class="info-icon">💬</span>
+                    <div class="info-content">
+                        <span class="info-label">الواتساب</span>
+                        <span id="value-whatsapp" class="info-value"></span>
+                    </div>
+                </div>
+
                 <!-- العنوان (المحافظة - المركز) -->
                 <div class="info-row" id="row-address" style="display: none;">
                     <span class="info-icon">📍</span>
@@ -132,6 +144,15 @@
                     <div class="info-content">
                         <span class="info-label">النوع</span>
                         <span id="value-gender" class="info-value"></span>
+                    </div>
+                </div>
+
+                <!-- الجنسية -->
+                <div class="info-row" id="row-nationality" style="display: none;">
+                    <span class="info-icon">🌍</span>
+                    <div class="info-content">
+                        <span class="info-label">الجنسية</span>
+                        <span id="value-nationality" class="info-value"></span>
                     </div>
                 </div>
 
@@ -227,6 +248,15 @@
                     </div>
                 </div>
 
+                <!-- تاريخ التطوع -->
+                <div class="info-row" id="row-volunteerJoinDate" style="display: none;">
+                    <span class="info-icon">📅</span>
+                    <div class="info-content">
+                        <span class="info-label">تاريخ التطوع بصناع الحياة</span>
+                        <span id="value-volunteerJoinDate" class="info-value"></span>
+                    </div>
+                </div>
+
                 <!-- الدور الحالي -->
                 <div class="info-row" id="row-currentRole" style="display: none;">
                     <span class="info-icon">🤝</span>
@@ -253,7 +283,7 @@
 
     <!-- ===== الفوتر ===== -->
     <footer class="footer">
-        <p>غرفة استعلامات متطوعي أسر صناع الحياة &copy; 2026</p>
+        <p>غرفة استعلامات عن متطوعي أسر صناع الحياة بالجامعات المصرية &copy; 2026</p>
     </footer>
 
     <!-- ربط ملف الـ JavaScript -->
